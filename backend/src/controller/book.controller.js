@@ -9,7 +9,7 @@ const addBookController = async (req, res) => {
             return res.status(400).json({ message: "All fields are required" })
         }
 
-        const newBook = await new Book({
+        const newBook = await Book.create({
             BookName,
             BookTitle, 
             Author,
@@ -20,7 +20,7 @@ const addBookController = async (req, res) => {
         await newBook.save()
         res.status(201).json({
             success: true,
-            message: "Book added successfully",
+            message: "Book added successfully.",
             newBook
         })
  
@@ -34,4 +34,27 @@ const addBookController = async (req, res) => {
     }
 }
 
-export {addBookController}
+const getBooksController = async (req, res) => {
+    
+    try {
+        const bookList = await Book.find() 
+
+        return res.status(200).json({
+            success: true,
+            message: "Book list fetched successfully.",
+            totalCount: bookList.length,
+            bookList
+        })
+
+    } catch (error) {
+        res.status(400).json({
+            success: false,
+            message: "Error in getBooksController",
+            error: error.message
+        })
+    }
+
+
+}
+
+export {addBookController, getBooksController}

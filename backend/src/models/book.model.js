@@ -18,7 +18,7 @@ const bookSchema = new mongoose.Schema({
         required: true
     },
     PublishDate: {
-        type: Date,
+        type: String,
     }
 }, { timestamps: true })
 
