@@ -58,7 +58,14 @@ const getBooksController = async (req, res) => {
 }
 
 const deleteBookController = async (req, res) => {
-    const {id} = req.body
+    const { id } = req.body
+  
+    if (!id) {
+        return res.status(400).json({
+            success: false,
+            message: "A book ID is required."
+        })
+    }
     
     try {
         const deletedBook = await Book.findByIdAndDelete(id)
@@ -84,7 +91,58 @@ const deleteBookController = async (req, res) => {
             message: "Error in deleteBookController",
             error: error.message
         })
-    }
+    } 
 }
 
-export {addBookController, getBooksController, deleteBookController}
+const updateBookController = async (req, res) => {
+    const {id, BookName, BookTitle, Author, SellingPrice, PublishDate} = req.body
+
+    if (!id) {
+        return res.status(400).json({
+            success: false,
+            message: "A book ID is required."
+        })
+    }
+
+    try {
+        
+        const updateBook = await Book.findByIdAndUpdate(id, 
+        { 
+            BookName,
+            BookTitle,
+            Author,
+            SellingPrice,
+            PublishDate
+        },
+        {
+            returnDocument: "after",
+            runValidators: true
+        }
+    )
+
+     if (!updateBook) {
+            return res.status(404).json({
+                success: false,
+                message: "Book not found."
+            })
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Book updated successfully.",
+            updateBook
+        })
+
+    } catch (error) {
+        console.log("Error in updateBookController", error)
+
+        return res.status(500).json({
+            success: false,
+            message: "Error in updateBookController",
+            error: error.message
+        })
+    }
+
+}
+
+export {addBookController, getBooksController, deleteBookController, updateBookController}
