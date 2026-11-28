@@ -2,6 +2,8 @@ import React from 'react'
 import { useState } from 'react';
 import bookBaseUrl from '../utils/axiosInstance';
 import { useEffect } from 'react';
+import { MdDelete } from "react-icons/md";
+import { FaPen } from "react-icons/fa";
 
 // BookName > BookTitle > AuthorName > SellingPrice > PublishDate > Action
 
@@ -77,11 +79,15 @@ const getBookLists = async () => {
     try { 
         const response = await bookBaseUrl.get("/getBooks")
         setBookList(response.data.bookList);
+        console.log(response.data.bookList);
+        
     } catch (error) {
         console.log(error);
         
     }
 }
+
+
 
 useEffect(() => {
     getBookLists()
@@ -150,7 +156,25 @@ useEffect(() => {
                             <td className='px-6 py-3 whitespace-nowrap'>{book.Author}</td>
                             <td className='px-6 py-3 whitespace-nowrap'>{book.SellingPrice}</td>
                             <td className='px-6 py-3 whitespace-nowrap'>{formatPublishDate(book.PublishDate)}</td>
-                            <td className='px-6 py-3 whitespace-nowrap'>Name</td>
+
+                            <td className='px-6 py-3 whitespace-nowrap'>
+
+                         <div className="w-20 flex justify-center gap-5">
+
+                            <div className="h-8 w-8 flex justify-center items-center bg-red-100 text-red-600 rounded text-lg cursor-pointer"
+                             onClick={() => handleDelete(book._id)}>
+                              <span><MdDelete /></span>
+                            </div>
+
+                            <div className="h-8 w-8 flex justify-center items-center bg-green-100 text-green-600 rounded text-lg cursor-pointer"
+                            // onClick={() => handleUpdate(book)}
+                            >
+                            <span><FaPen /></span>
+                            </div>
+
+                        </div>
+
+                            </td>
                         </tr>
                             )
                         })}

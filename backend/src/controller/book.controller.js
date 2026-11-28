@@ -57,4 +57,34 @@ const getBooksController = async (req, res) => {
 
 }
 
-export {addBookController, getBooksController}
+const deleteBookController = async (req, res) => {
+    const {id} = req.body
+    
+    try {
+        const deletedBook = await Book.findByIdAndDelete(id)
+
+        if (!deletedBook) {
+            return res.status(404).json({
+                success: false,
+                message: "Book not found."
+            })
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Book deleted successfully.",
+            deletedBook
+        })
+
+    } catch (error) {
+        console.log("Error in deleteBookController", error)
+        
+        return res.status(500).json({
+            success: false,
+            message: "Error in deleteBookController",
+            error: error.message
+        })
+    }
+}
+
+export {addBookController, getBooksController, deleteBookController}
