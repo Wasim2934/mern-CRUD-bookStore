@@ -83,9 +83,6 @@ const getBookLists = async () => {
     }
 }
 
-console.log(bookList);
-
-
 useEffect(() => {
     getBookLists()
 }, [])
