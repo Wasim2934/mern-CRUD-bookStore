@@ -13,9 +13,9 @@ app.use(cors({
     credentials: true
 })) 
 
-// app.get("/", (req, res) => {
-//     res.send("API is running...")
-// })
+app.get("/", (req, res) => {
+    res.send("API is running...")
+})
 
 // Book store route
 app.use("/book", bookRoutes)
