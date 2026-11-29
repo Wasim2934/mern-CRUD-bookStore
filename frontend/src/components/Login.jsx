@@ -57,18 +57,19 @@ const Login = () => {
   }, [])
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-100">
+    <div className="flex min-h-screen items-center justify-center bg-gray-100 px-4 py-8 sm:px-6">
       <Toaster />
-      <div className="bg-white shadow-lg rounded-2xl p-8 w-full max-w-md">
-        <h2 className="text-2xl font-bold text-center mb-6">Login</h2>
+      <div className="w-full max-w-md rounded-2xl bg-white p-5 shadow-lg sm:p-8">
+        <h2 className="mb-6 text-center text-2xl font-bold text-gray-900">Login</h2>
 
-        <form className="space-y-4" onSubmit={handleLogin}>
+        <form className="space-y-5" onSubmit={handleLogin}>
           <div>
-            <label className="block text-sm font-medium">Email</label>
+            <label htmlFor="login-email" className="mb-1.5 block text-sm font-medium text-gray-700">Email</label>
             <input
+              id="login-email"
               type="email"
               placeholder="Enter your email"
-              className="w-full p-2 mt-1 border rounded-lg focus:ring-2 focus:ring-blue-400"
+              className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
               name="Email"
               value={loignForm.Email}
               onChange={handleChange}
@@ -76,11 +77,12 @@ const Login = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium">Password</label>
+            <label htmlFor="login-password" className="mb-1.5 block text-sm font-medium text-gray-700">Password</label>
             <input
+              id="login-password"
               type="password"
               placeholder="Enter your password"
-              className="w-full p-2 mt-1 border rounded-lg focus:ring-2 focus:ring-blue-400"
+              className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
               name="Password"
               value={loignForm.Password}
               onChange={handleChange}
@@ -89,15 +91,15 @@ const Login = () => {
 
           <button
             type="submit"
-            className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition"
+            className="w-full rounded-lg bg-blue-600 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 active:bg-blue-800"
           >
             Login
           </button>
         </form>
 
-        <p className="text-center text-sm mt-4">
+        <p className="mt-5 text-center text-sm text-gray-600">
           Don’t have an account?{" "}
-          <NavLink to="/register" className="text-blue-600 hover:underline">
+          <NavLink to="/register" className="font-medium text-blue-600 transition-colors hover:text-blue-700 hover:underline">
             Sign Up
           </NavLink>
         </p>

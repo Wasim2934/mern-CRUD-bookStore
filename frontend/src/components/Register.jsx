@@ -48,18 +48,19 @@ const Signup = () => {
   }, []);
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-100">
+    <div className="flex min-h-screen items-center justify-center bg-gray-100 px-4 py-8 sm:px-6">
       <Toaster />
-      <div className="bg-white shadow-lg rounded-2xl p-8 w-full max-w-md">
-        <h2 className="text-2xl font-bold text-center mb-6">Sign Up</h2>
+      <div className="w-full max-w-md rounded-2xl bg-white p-5 shadow-lg sm:p-8">
+        <h2 className="mb-6 text-center text-2xl font-bold text-gray-900">Sign Up</h2>
 
-        <form className="space-y-4" onSubmit={handleSignup}>
+        <form className="space-y-5" onSubmit={handleSignup}>
           <div>
-            <label className="block text-sm font-medium">First Name</label>
+            <label htmlFor="register-first-name" className="mb-1.5 block text-sm font-medium text-gray-700">First Name</label>
             <input
+              id="register-first-name"
               type="text"
               placeholder="Enter your first name"
-              className="w-full p-2 mt-1 border rounded-lg focus:ring-2 focus:ring-blue-400"
+              className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
               name="FirstName"
               value={registerForm.FirstName}
               onChange={handleChange}
@@ -67,11 +68,12 @@ const Signup = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium">Last Name</label>
+            <label htmlFor="register-last-name" className="mb-1.5 block text-sm font-medium text-gray-700">Last Name</label>
             <input
+              id="register-last-name"
               type="text"
               placeholder="Enter last name"
-              className="w-full p-2 mt-1 border rounded-lg focus:ring-2 focus:ring-blue-400"
+              className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
               name="LastName"
               value={registerForm.LastName}
               onChange={handleChange}
@@ -79,11 +81,12 @@ const Signup = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium">Email</label>
+            <label htmlFor="register-email" className="mb-1.5 block text-sm font-medium text-gray-700">Email</label>
             <input
+              id="register-email"
               type="email"
               placeholder="Enter your email"
-              className="w-full p-2 mt-1 border rounded-lg focus:ring-2 focus:ring-blue-400"
+              className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
               name="Email"
               value={registerForm.Email}
               onChange={handleChange}
@@ -91,11 +94,12 @@ const Signup = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium">Password</label>
+            <label htmlFor="register-password" className="mb-1.5 block text-sm font-medium text-gray-700">Password</label>
             <input
+              id="register-password"
               type="password"
               placeholder="Enter Your Password"
-              className="w-full p-2 mt-1 border rounded-lg focus:ring-2 focus:ring-blue-400"
+              className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
               name="Password"
               value={registerForm.Password}
               onChange={handleChange}
@@ -104,15 +108,15 @@ const Signup = () => {
 
           <button
             type="submit"
-            className="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition"
+            className="w-full rounded-lg bg-green-600 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-green-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2 active:bg-green-800"
           >
             Sign Up
           </button>
         </form>
 
-        <p className="text-center text-sm mt-4">
+        <p className="mt-5 text-center text-sm text-gray-600">
           Already have an account?{" "}
-          <a href="/login" className="text-green-600 hover:underline">
+          <a href="/login" className="font-medium text-green-600 transition-colors hover:text-green-700 hover:underline">
             Login
           </a>
         </p>

@@ -142,72 +142,77 @@ const Home = () => {
   return (
     <>
       <Navbar />
-      <div className="w-full px-5 min-h-[calc(100vh - 60px)]">
+      <div className="min-h-[calc(100vh-60px)] w-full px-4 py-5 sm:px-6 lg:px-8">
         <Toaster />
 
         {/* Form */}
-        <div className="w-full grid grid-cols-5 gap-4 my-5">
+        <div className="my-5 grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
           <div className="w-full flex flex-col gap-2">
-            <label htmlFor="">Book Name</label>
+            <label htmlFor="book-name" className="text-sm font-medium text-gray-700">Book Name</label>
             <input
+              id="book-name"
               name="BookName"
               value={bookForm.BookName}
               onChange={onChangeHandler}
               type="text"
               placeholder="Bookname"
-              className="w-full border-2 border-gray-300 rounded-sm outline-none text-sm px-2 h-8"
+              className="h-10 w-full min-w-0 rounded-md border border-gray-300 bg-white px-3 text-sm text-gray-900 outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-200"
             />
           </div>
           <div className="w-full flex flex-col gap-2">
-            <label htmlFor="">Book Title</label>
+            <label htmlFor="book-title" className="text-sm font-medium text-gray-700">Book Title</label>
             <input
+              id="book-title"
               name="BookTitle"
               value={bookForm.BookTitle}
               onChange={onChangeHandler}
               type="text"
               placeholder="Book Title"
-              className="w-full border-2 border-gray-300 rounded-sm outline-none text-sm px-2 h-8"
+              className="h-10 w-full min-w-0 rounded-md border border-gray-300 bg-white px-3 text-sm text-gray-900 outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-200"
             />
           </div>
           <div className="w-full flex flex-col gap-2">
-            <label htmlFor="">Author Name</label>
+            <label htmlFor="author-name" className="text-sm font-medium text-gray-700">Author Name</label>
             <input
+              id="author-name"
               name="Author"
               value={bookForm.Author}
               onChange={onChangeHandler}
               type="text"
               placeholder="Author Name"
-              className="w-full border-2 border-gray-300 rounded-sm outline-none text-sm px-2 h-8"
+              className="h-10 w-full min-w-0 rounded-md border border-gray-300 bg-white px-3 text-sm text-gray-900 outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-200"
             />
           </div>
           <div className="w-full flex flex-col gap-2">
-            <label htmlFor="">Selling Price</label>
+            <label htmlFor="selling-price" className="text-sm font-medium text-gray-700">Selling Price</label>
             <input
+              id="selling-price"
               name="SellingPrice"
               value={bookForm.SellingPrice}
               onChange={onChangeHandler}
               type="number"
               placeholder="Selling Price"
-              className="w-full border-2 border-gray-300 rounded-sm outline-none text-sm px-2 h-8"
+              className="h-10 w-full min-w-0 rounded-md border border-gray-300 bg-white px-3 text-sm text-gray-900 outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-200"
             />
           </div>
           <div className="w-full flex flex-col gap-2">
-            <label htmlFor="">Publish Date</label>
+            <label htmlFor="publish-date" className="text-sm font-medium text-gray-700">Publish Date</label>
             <input
+              id="publish-date"
               name="PublishDate"
               value={bookForm.PublishDate}
               onChange={onChangeHandler}
               type="date"
               placeholder="Publish Date"
-              className="w-full border-2 border-gray-300 rounded-sm outline-none text-sm px-2 h-8"
+              className="h-10 w-full min-w-0 rounded-md border border-gray-300 bg-white px-3 text-sm text-gray-900 outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-200"
             />
           </div>
         </div>
 
         {/* Submit */}
-        <div className="w-full flex justify-end">
+        <div className="flex w-full justify-stretch sm:justify-end">
           <button
-            className="bg-amber-500 text-white px-5 py-1 rounded-sm text-[15px] font-medium hover:bg-gray-500 transition duration-300 cursor-pointer"
+            className="w-full cursor-pointer rounded-md bg-amber-500 px-5 py-2 text-sm font-semibold text-white transition-colors duration-200 hover:bg-amber-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 active:bg-amber-700 sm:w-auto"
             onClick={onSubmitHandler}
           >
             SUBMIT
@@ -215,9 +220,9 @@ const Home = () => {
         </div>
 
         {/* Table */}
-        <div className="w-full mt-10">
+        <div className="mt-8 w-full overflow-x-auto rounded-lg border border-gray-200">
           <div className="w-full">
-            <table className="w-full bg-white divide-y divide-gray-200">
+            <table className="w-full min-w-190 divide-y divide-gray-200 bg-white">
               <thead className="bg-gray-50">
                 <tr>
                   <th className="tracking-wider px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
@@ -245,7 +250,7 @@ const Home = () => {
                 {bookList.map((book, index) => {
                   return (
                     <tr
-                      className="hover:bg-gray-200 transition-all"
+                      className="transition-colors hover:bg-gray-50"
                       key={index}
                     >
                       <td className="px-6 py-3 whitespace-nowrap">
@@ -265,24 +270,24 @@ const Home = () => {
                       </td>
 
                       <td className="px-6 py-3 whitespace-nowrap">
-                        <div className="w-20 flex justify-center gap-5">
-                          <div
-                            className="h-8 w-8 flex justify-center items-center bg-red-100 text-red-600 rounded text-lg cursor-pointer"
+                        <div className="flex w-20 justify-center gap-3">
+                          <button
+                            type="button"
+                            aria-label={`Delete ${book.BookName}`}
+                            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded bg-red-100 text-lg text-red-600 transition-colors hover:bg-red-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
                             onClick={() => handleDelete(book._id)}
                           >
-                            <span>
-                              <MdDelete />
-                            </span>
-                          </div>
+                            <MdDelete />
+                          </button>
 
-                          <div
-                            className="h-8 w-8 flex justify-center items-center bg-green-100 text-green-600 rounded text-lg cursor-pointer"
+                          <button
+                            type="button"
+                            aria-label={`Edit ${book.BookName}`}
+                            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded bg-green-100 text-lg text-green-600 transition-colors hover:bg-green-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400"
                             onClick={() => handleUpdate(book)}
                           >
-                            <span>
-                              <FaPen />
-                            </span>
-                          </div>
+                            <FaPen />
+                          </button>
                         </div>
                       </td>
                     </tr>
