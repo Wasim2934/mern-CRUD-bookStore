@@ -89,7 +89,6 @@ const Home = () => {
           PublishDate: "",
         });
 
-        console.log(response.data);
       } catch (error) {
         console.log("Error in onSUbmitHandler", error);
       }
@@ -208,7 +207,7 @@ const Home = () => {
         {/* Submit */}
         <div className="w-full flex justify-end">
           <button
-            className="bg-amber-500 text-white px-5 py-1 rounded-sm text-[15px] font-medium hover:bg-gray-500 transition-all cursor-pointer"
+            className="bg-amber-500 text-white px-5 py-1 rounded-sm text-[15px] font-medium hover:bg-gray-500 transition duration-300 cursor-pointer"
             onClick={onSubmitHandler}
           >
             SUBMIT

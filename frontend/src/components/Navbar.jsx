@@ -28,7 +28,7 @@ const Navbar = () => {
       </div>
 
    
-      <button className="py-1 px-4 bg-orange-500 rounded text-white cursor-pointer" onClick={handleLogout}>
+      <button className="py-1 px-4 bg-orange-500 rounded text-white cursor-pointer hover:bg-red-500 transition-all" onClick={handleLogout}>
         Logout
       </button>
     
