@@ -39,6 +39,14 @@ const Signup = () => {
     }
   };
 
+  const userAuth = JSON.parse(localStorage.getItem("userAuth"));
+
+  useEffect(() => {
+    if (userAuth?.isLogin) {
+      navigate("/");
+    }
+  }, []);
+
   return (
     <div className="flex items-center justify-center min-h-screen bg-gray-100">
       <Toaster />

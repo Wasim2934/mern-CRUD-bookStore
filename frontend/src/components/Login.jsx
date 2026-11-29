@@ -27,7 +27,14 @@ const Login = () => {
 
     try {
       const response = await userBaseUrl.post("/login", loignForm);
+
+      const authData = {
+        isLogin: true,
+        token: response?.data?.token
+      }
+
       if (response?.data?.success) {
+        localStorage.setItem('userAuth', JSON.stringify(authData))
         navigate("/");
       }
     } catch (error) {
@@ -38,6 +45,14 @@ const Login = () => {
       }
     }
   };
+
+  const userAuth = JSON.parse(localStorage.getItem("userAuth"));
+
+  useEffect(() => {
+    if (userAuth?.isLogin) {
+        navigate("/")
+    }
+  }, [])
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-gray-100">
