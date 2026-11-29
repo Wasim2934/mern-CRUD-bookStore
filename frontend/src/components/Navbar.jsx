@@ -38,9 +38,6 @@ const Navbar = () => {
 
         <button
           type="button"
-          aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={isMenuOpen}
-          aria-controls="mobile-navigation"
           className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded text-2xl text-zinc-800 transition-colors hover:bg-gray-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 md:hidden"
           onClick={() => setIsMenuOpen((isOpen) => !isOpen)}
         >
