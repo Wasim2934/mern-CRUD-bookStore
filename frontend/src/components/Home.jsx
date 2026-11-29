@@ -100,7 +100,6 @@ const Home = () => {
     try {
       const response = await bookBaseUrl.get("/getBooks");
       setBookList(response.data.bookList);
-      console.log(response.data.bookList);
     } catch (error) {
       console.log(error);
     }
