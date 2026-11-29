@@ -33,6 +33,8 @@ const Login = () => {
         token: response?.data?.token
       }
 
+      toast.success(response.data.message);
+
       if (response?.data?.success) {
         localStorage.setItem('userAuth', JSON.stringify(authData))
         navigate("/");
